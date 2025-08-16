@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No-Boredom Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #111, #222);
+      color: #fff;
+      margin: 0;
+      text-align: center;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+    nav {
+      display: none;
+      flex-direction: column;
+      background: #222;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      width: 200px;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    }
+    nav a {
+      padding: 12px;
+      text-decoration: none;
+      color: #fff;
+      border-bottom: 1px solid #333;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: #333;
+    }
+    .menu-btn {
+      font-size: 1.4em;
+      cursor: pointer;
+      user-select: none;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 120px);
+      padding: 20px;
+    }
+    #activity {
+      font-size: 1.5em;
+      margin: 20px 0;
+      max-width: 700px;
+      min-height: 80px;
+      transition: opacity 0.5s;
+    }
+    button {
+      padding: 14px 28px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #4cafef;
+      color: #111;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    button:hover {
+      background: #3a9bdc;
+      transform: scale(1.05);
+    }
+    footer {
+      margin-top: 40px;
+      padding: 10px;
+      font-size: 0.9em;
+      color: #bbb;
+      background: #1a1a1a;
+    }
+    @media (min-width: 600px) {
+      nav {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background: none;
+        box-shadow: none;
+        width: auto;
+      }
+      nav a {
+        border: none;
+        margin-left: 15px;
+      }
+      .menu-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎲 No-Boredom Generator</h1>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    <nav id="menu">
+      <a href="#" onclick="generateActivity()">New Activity</a>
+      <a href="#" onclick="showAbout()">About</a>
+      <a href="#" onclick="showContact()">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="activity">Click the button or menu to get an idea!</div>
+    <button onclick="generateActivity()">Give me something to do!</button>
+  </main>
+
+  <footer>Made with ❤️ to keep boredom away</footer>
+
+  <script>
+    const activities = [
+      "Play a new game you've never tried before",
+      "Mod one of your favorite games",
+      "Challenge yourself with a speedrun",
+      "Build something cool in Roblox Studio or Minecraft",
+      "Draw or make digital art",
+      "Design a custom profile picture or avatar",
+      "Write a short story, poem, or song lyrics",
+      "Make a meme or edit a funny video",
+      "Solve puzzles, riddles, or brain teasers",
+      "Learn a new skill (coding, 3D modeling, editing)",
+      "Try speed-solving a Rubik’s Cube or online puzzle",
+      "Learn some words in another language",
+      "Go for a walk or bike ride while listening to music",
+      "Try home workouts or learn a new dance",
+      "Do something relaxing like meditation",
+      "Watch random YouTube rabbit-hole videos",
+      "Explore new music or genres",
+      "Join a fun Discord server",
+      "Try chatting with AI (like now 😅)",
+      "Cook or bake something new",
+      "Organize your room or gaming setup",
+      "Create a playlist of your favorite songs",
+      "Try a photography challenge with your phone",
+      "Sketch a logo for a made-up company",
+      "Start a mini journal or blog",
+      "Research a random fun fact and share it",
+      "Invent your own board game idea",
+      "Try meditation or breathing exercises",
+      "Practice a voice impression or accent",
+      "Build a playlist for a specific mood (chill, hype, sad, etc.)"
+    ];
+
+    function generateActivity() {
+      const activityDiv = document.getElementById("activity");
+      activityDiv.style.opacity = 0;
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * activities.length);
+        activityDiv.innerText = activities[randomIndex];
+        activityDiv.style.opacity = 1;
+      }, 300);
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+    }
+
+    function showAbout() {
+      document.getElementById("activity").innerText =
+        "No-Boredom Generator: One click, one idea. Use it when you're stuck or need a spark!";
+    }
+
+    function showContact() {
+      document.getElementById("activity").innerText =
+        "Contact: You can fork this project on GitHub or customize your own copy!";
+    }
+  </script>
+</body>
+</html>
